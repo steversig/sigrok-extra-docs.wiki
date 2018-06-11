@@ -84,7 +84,7 @@ Note. Inverting  a Differential Manchester signals does nothing, so although the
 Or '''Binary Encoding''' as it is called in Computer Networks 2nd Edition - Andrew S. Tannenbaum only has one option which is '''invert'''
 The '''decodeas''', '''preamble''' and '''diffmanver''' options are ignored.
 
-'''Results'''
+== Output ==
 
 The results of decoding each bit can be
 '0'   zero or low
