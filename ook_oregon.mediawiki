@@ -13,9 +13,9 @@
 | options         = unknown
 }}
 
-The '''ook_oregon''' protocol decoder takes '''ook''' input from the ook decoder and turns that into what the [http://store.oregonscientific.com/us/weather-stations.html Oregon Scientific] sensor is reporting.
-
 [[https://github.com/steversig/sigrok-extra-docs/blob/master/ook_oregon/ook_oregon.png|alt=ook oregon]]
+
+The '''ook_oregon''' protocol decoder takes '''ook''' input from the ook decoder and turns that into what the [http://store.oregonscientific.com/us/weather-stations.html Oregon Scientific] sensor is reporting.
 
 == Introduction ==
 
