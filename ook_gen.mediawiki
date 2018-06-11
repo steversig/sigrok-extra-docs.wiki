@@ -33,9 +33,11 @@ If the '''Oregon''' option is selected (only one available for now) then it will
 
 The Oregon generator option produces two lines of decode. The first line displays the Hex that came from the lists.py file while the second displays the ook bits.
 
-if you uncomment the following line from the lists.py
+if you un-comment the following line from the lists.py
 
+<pre>
 ['198408E000C70040034','WGR800 Av Speed 0.4m/s Gusts 0.7m/s  Direction: N ','v3'],
+</pre>
 
 then it will generate the ook to simulate a WGR800 wind sensor
 
