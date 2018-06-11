@@ -12,13 +12,14 @@
 | optional_probes = &mdash;
 | options         = invert, decodeas, preamble, preamlen, diffmanvar
 }}
-The '''ook''' protocol decoder takes a logic level input and decodes NRZ, Manchester and Differential Manchester encoding.
 
 [[https://github.com/steversig/sigrok-extra-docs/blob/master/ook/ook.png|alt=on off keying]]
 
+The '''ook''' protocol decoder takes a logic level input and decodes NRZ, Manchester and Differential Manchester encoding.
+
 It decodes based on sample lengths rather than on sampling rate or inter pulse delays, so should be capable of decoding a variety of signals.
 
-== Getting a signal to analyse ==
+== Getting a signal to Analyse ==
 
 There are two main ways of getting a signal to decode. Opening up the device and attaching the probes from a logic analyser directly to the logic level signal (if you can find and safely connect to it) or using a receiver to demodulate the Radio Frequency (RF) signal to recover the logic level signal. 
 
