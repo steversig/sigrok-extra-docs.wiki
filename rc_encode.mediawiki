@@ -1,0 +1,30 @@
+{{Infobox protocol decoder
+| id              = rc_encode
+| name            = RC Encode
+| description     = Remote Control Encode.
+| status          = supported
+| license         = GPLv2+
+| source_code_dir = rc_encode
+| image           = [[File:rc_encode.png|250px]]
+| input           = logic
+| output          = none
+| probes          = data
+| optional_probes = none
+| options         = remote;
+}}
+
+The '''rc_encode''' protocol decoder can decode the remote control protocol which is frequently used within key fobs and power socket remotes.
+
+[[https://github.com/steversig/sigrok-extra-docs/blob/master/rc_encode/rc_encode.png|alt=rc encode]]
+
+They contain encoding chips like the [http://www.princeton.com.tw Princeton Technology Corp] PT2262 which converts the button pressed and address settings into a series of pulses which is then transmitted over whatever frequency and modulation that the designer chooses. These devices operate at a number of frequencies including 433MHz.
+
+This PD should also decode the HX2262 and SC5262 which are equivalents.
+
+The decoder also contains some optional additional decoding for a Maplin L95AR remote control and will turn the received signal into which button was pressed and what the address code DIP switches are set to.
+== Resources ==
+
+* [http://www.princeton.com.tw/Portals/0/Product/PT2260_s.pdf PT2260]
+
+[[Category:Protocol decoder]]
+[[Category:Wireless]]
