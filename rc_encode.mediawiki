@@ -13,9 +13,11 @@
 | options         = remote;
 }}
 
+[[https://github.com/steversig/sigrok-extra-docs/blob/master/rc_encode/rc_encode.png|alt=rc encode]]
+
 The '''rc_encode''' protocol decoder can decode the remote control protocol which is frequently used within key fobs and power socket remotes.
 
-[[https://github.com/steversig/sigrok-extra-docs/blob/master/rc_encode/rc_encode.png|alt=rc encode]]
+== Decoder ==
 
 They contain encoding chips like the [http://www.princeton.com.tw Princeton Technology Corp] PT2262 which converts the button pressed and address settings into a series of pulses which is then transmitted over whatever frequency and modulation that the designer chooses. These devices operate at a number of frequencies including 433MHz.
 
