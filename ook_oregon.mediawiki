@@ -17,11 +17,15 @@ The '''ook_oregon''' protocol decoder takes '''ook''' input from the ook decoder
 
 [[https://github.com/steversig/sigrok-extra-docs/blob/master/ook_oregon/ook_oregon.png|alt=ook oregon]]
 
+== Introduction ==
+
 The Oregon weather sensors use Manchester encoding to transmit their data. The v2.1 sensors use a '1010 ...' preamble while the v3 sensors use a '1111 ...' preamble. The v2.1 sensors send two copies of all the bits which means the packets are longer.
 
 The decoder should decode Oregon v1, v2.1 and v3 sensors but has only been tested on virtual v2.1 and real v3. v1 and v2.1 traces from real hardware would be welcomed by the author to allow some additional testing (>= 50Khz sample rate please).
 
 The vast majority of the information that allowed this decoders creation came from [http://www.osengr.org/WxShield/Downloads/Weather-Sensor-RF-Protocols.pdf 434MHz RF Protocol Descriptions for Wireless Weather Sensors - October 2015] Fields names follow its naming conventions and the list of model numbers and SensorID codes has been used to allow model number lookup. The additional information on what fields are used for what provides the information to carry out the rest of the level2 decode.
+
+== Output ==
 
 The '''ook_oregon''' protocol decoder provides two lines of decode, the first one does a basic decode and identification of the version while the second looks at the decoded SensorID and then picks out particular nibbles and turns them into a human readable results.
 
