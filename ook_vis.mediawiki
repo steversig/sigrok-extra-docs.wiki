@@ -13,9 +13,11 @@
 | options         = unknown
 }}
 
+[[https://github.com/steversig/sigrok-extra-docs/blob/master/ook_vis/ook_vis.png|alt=ook visualiser]]
+
 The '''ook_vis''' protocol decoder takes '''ook''' input from the ook decoder and displays it in a variety of formats.
 
-[[https://github.com/steversig/sigrok-extra-docs/blob/master/ook_vis/ook_vis.png|alt=ook visualiser]]
+== Introduction ==
 
 It is provided to help analyse unknown format waveforms. Using the ook decoder with this one allows you to try '''NRZ''', '''Manchester''' and '''Differential Manchester''' and their possible settings to see what produces the lowest errors. Then use ook_vis to format the results in a suitable fashion for what you are decoding, make some structure assumptions and see what that does to the results.
 
