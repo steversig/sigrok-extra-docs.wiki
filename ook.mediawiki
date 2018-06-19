@@ -2,7 +2,7 @@
 | id              = ook
 | name            = On Off Keying
 | description     = Decodes On Off Keying waveforms which are frequently used for remote control protocols
-| status          = supported
+| status          = possible candidate
 | license         = GPLv2+
 | source_code_dir = ook
 | image           = [[File:ook.png|250px]]
@@ -10,14 +10,14 @@
 | output          = ook
 | probes          = none
 | optional_probes = &mdash;
-| options         = invert, decodeas, preamble, preamlen, diffmanvar
+| options         = invert, decodeas, preamble, preamlen, diffmanver
 }}
 
 [[https://github.com/steversig/sigrok-extra-docs/blob/master/ook/ook.png|alt=on off keying]]
 
 The '''ook''' protocol decoder takes a logic level input and decodes NRZ, Manchester and Differential Manchester encoding.
 
-It decodes based on sample lengths rather than on sampling rate or inter pulse delays, so should be capable of decoding a variety of signals.
+It decodes based on numbers of samples rather than on sampling rate or specific inter pulse delays, so should be capable of decoding a variety of signals.
 
 == Getting a signal to Analyse ==
 
@@ -27,7 +27,7 @@ Opening up the device is going to get you the cleanest signal but carries the ri
 
 Using a demodulator is much lower risk but comes with its own challenges which mainly resolve around the extra noise and other signals that the RF receiver picks up that are nothing to do with the signal that you are interested in. If another device transmits at the same time as the wanted signal then the two will interfere with each other and add up to a mangled mess. Similarly if something creates noise at the same time as the wanted signal then there are going to be some holes in it. One coping strategy is to take a decent number of samples and hopefully get one that is clean.
 
-Sigrok has a very useful feature that allows the cursors in PulseView to be used to highlight part of the waveform and "Save Selected Range As" to manually cut out a useful signal from the noise and other signals around it. '''Important''' when using this feature make sure that you leave at least five times the preamble period on the end of the signal or the stacked decoders will not get triggered.
+Sigrok has a very useful feature that allows the cursors in PulseView to be used to highlight part of the waveform and '''Save Selected Range As''' to manually cut out a useful signal from the noise and other signals around it. '''Important''' when using this feature make sure that you leave at least five times the preamble period on the end of the signal or the stacked decoders will not get triggered.
 
 In an ideal world the decoder would be able to do the manual identification for you and chop the garbage out too. There are a couple of extra things that have been built into this decoder that will try and improve your chances of getting a good result from a less than ideal waveform. Good electrical design and layout of the receiver are major factors too.
 
@@ -49,7 +49,7 @@ At the end of receiving a good signal the super regenerative RF receivers go low
 
 The decoder imitates this behaviour to detects the end of each set of pulses by looking for a low for five times the preamble period. Once the decode has timed out the resulting OOK pattern is sent up the stack to the higher level decoders and the decoder is reset ready for the next set of pulses which may be from a completely different device.
 
-== Advanced clock recovery ==
+== Advanced Clock Recovery ==
 
 The example waveforms in the articles in the Resources section below all use a clock that is a pure square wave (50:50 mark/space) which have equal high and low times. It makes it much easier to understand what is going on and also makes it easier to decode at the other end.
 
@@ -70,7 +70,7 @@ The '''ook''' decoder has the following options and defaults
 
 '''Manchester encoding'''
 
-This can send a 50:50 mark/space square wave to transmit a signal that is '1111 ...' or '1010 ...'. In one case the pulse samples represent the clock period in the other only half. Which one was intended cannot be easily detected by the receiver, so there is an option for the user to make the choice. Making the right choice should remove most of the decoding errors.
+Devices can send a 50:50 mark/space square wave to transmit a signal that is '1111 ...' or '1010 ...'. In one case the pulse samples represent the clock period in the other only half. Which one was intended cannot be easily detected by the receiver, so there is an option for the user to make the choice. Making the right choice should remove most of the decoding errors.
 
 There are also two variants, as per G.E Thomas and IEEE 802.3 These are the opposite way up to each other. The default here is IEEE 802.3 but the option is there to '''invert''' the result and comply with G.E Thomas.
 The '''diffmanver''' option will be ignored as it only applies to Differential Manchester decoding.
@@ -88,21 +88,22 @@ The '''decodeas''', '''preamble''' and '''diffmanver''' options are ignored.
 == Output ==
 
 The results of decoding each bit can be
-'0'   zero or low
-'1'   one or high
-'E'   Error or invalid. This can be caused by missing transitions or the wrong pulse lengths according to the rules for the particular encoding. In some cases this is intentional (Oregon v1 preamble) and is part of the sync pattern. In other cases the signal could simply be broken.
+<pre>
+'0'   zero (low)
+'1'   one (high)
+'E'   Error (invalid)
+</pre>
+Error bits can be caused by missing transitions or the wrong pulse lengths according to the rules for the particular encoding. In some cases this is intentional (Oregon v1 preamble) and is part of the sync pattern. In other cases the signal could simply be broken.
 
 If you get large numbers of 'E's then you are probably using the wrong decoder, using the wrong options with the right decoder, there is simply too much noise or more rarely the sample rate is too low for the decoder to work properly. The ideal sample rate is 50 to 100 times higher than the preamble clock and becomes more of an issue with badly skewed signals.
+    
+== sigrok-cli examples ==
 
 You can show the available options with the --show command:
 
 <pre>
 $ sigrok-cli -P ook --show
 </pre>
-    
-== sigrok-cli examples ==
-
-usage with sigrok-cli is:
 
 To use '''ook''' to decode a Manchester (default) encoded  trace with a preamble starting 1010.
 <pre>
@@ -120,24 +121,24 @@ To decode a Manchester (default) encoded trace with a preamble starting 1010 (Or
 sigrok-cli -P ook:data=D1:preamble='1010 ...',oregon -i thgr228n.sr -A oregon
 </pre>
 
-The ook decoder can optionally display the pulse lengths in micro seconds by using the Binary output switch with an option called "pulse-lengths"
+The ook decoder can output the pulse lengths in micro seconds by using the Binary output switch with an option called "pulse-lengths"
 <pre>
 sigrok-cli -P ook:data=D0,ook_oregon -B ook=pulse-lengths -i oregon_pcr800.sr
 </pre>
 
 == Resources ==
-* [https://en.wikipedia.org/wiki/On-off_keying On Off Keying wiki]
-* [https://en.wikipedia.org/wiki/Unipolar_encoding Unipolar Encoding includes NRZ]
+* [https://en.wikipedia.org/wiki/On-off_keying Wikipedia: On Off Keying]
+* [https://en.wikipedia.org/wiki/Unipolar_encoding Wikipedia: Unipolar Encoding includes NRZ]
 * Computer Networks 2nd Edition - Andrew S. Tannenbaum P60 Fig 2.3 "Three different encoding techniques" has an excellent picture of logic level waveforms that were used to create the Manchester and Differential Manchester decoders
 * [https://en.wikipedia.org/wiki/Manchester_code Wikipedia: Manchester code] Pictures are analog waveforms not logic
 * [https://en.wikipedia.org/wiki/Differential_Manchester_encoding Wikipedia: Differential Manchester code] Pictures are analog waveforms not logic
 
-* [https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Differential_Manchester_encoding.html  Differential Manchester encoding]
+* [https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Differential_Manchester_encoding.html Distributed Wikipedia Mirror: Differential Manchester encoding]
 
 Other interesting articles
 
 * [http://www.nesweb.ch/downloads/doc9164.pdf Atmel (Arduino) Manchester coding basics]
-* [http://www.pcbheaven.com/wikipages/manchester_coding/ Manchester and Diff Manchester encoding] good unipolar pictures plus some good flow charts for decoding with a microcontroller.
+* [http://www.pcbheaven.com/wikipages/manchester_coding/ PCBHeaven: Manchester and Diff Manchester encoding] unipolar pictures plus some good flow charts for decoding with a microcontroller.
 
 __FORCETOC__
 
