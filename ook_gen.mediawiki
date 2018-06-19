@@ -2,7 +2,7 @@
 | id              = ook_gen
 | name            = OOK Generator
 | description     = On Off Keying Generator
-| status          = supported
+| status          = possible candidate
 | license         = GPLv2+
 | source_code_dir = ook_gen
 | image           = [[File:ook_gen.png|250px]]
@@ -10,11 +10,11 @@
 | output          = ook
 | probes          = none
 | optional_probes = &mdash;
-| options         = unknown
+| options         = type
 }}
 [[https://github.com/steversig/sigrok-extra-docs/blob/master/ook_gen/ook_gen.png|alt=ook generator]]
 
-The '''ook_gen''' protocol decoder takes one or more lines from lists.py file and generates ook signal(s) from it.
+The '''ook_gen''' protocol decoder takes data from one or more lines from lists.py file and generates ook signal(s) from it.
 
 == Introduction ==
 
@@ -32,9 +32,9 @@ The '''ook_vis''' decoder has one option
 
 If the '''Oregon''' option is selected (only one available for now) then it will generate ook for the ook_oregon Oregon decoder.
 
-The Oregon generator option produces two lines of decode. The first line displays the Hex that came from the lists.py file while the second displays the ook bits.
+Selecting the Oregon type produces three lines of decode. The first line displays the comment or info that goes with the code. The second is the Hex that was generated from the code while the third displays the ook bits.
 
-if you un-comment the following line from the lists.py
+if you uncomment the following line from the lists.py
 
 <pre>
 ['198408E000C70040034','WGR800 Av Speed 0.4m/s Gusts 0.7m/s  Direction: N ','v3'],
@@ -53,8 +53,6 @@ $ sigrok-cli -P ook_gen --show
 To decode the example WGR800 uncomment the line in lists.py and then run. The trace belongs to a real Oregon v3 rain sensor model PCR800 and is needed to run the ook_gen although the contents of the sr file are pretty much ignored.
 <pre>
 sigrok-cli -P ook_gen,ook_oregon -i oregon_pcr800.sr -A ook_oregon
-198408E000C70040034 - v3
-WGR800 Av Speed 0.4m/s Gusts 0.7m/s  Direction: N 
 ook_oregon-1: Oregon v3 Preamble
 ook_oregon-1: Sync
 ook_oregon-1: SensorID: 1984
@@ -82,5 +80,4 @@ ook_oregon-1: Checksum OK Calc 43 Rx 43
 </pre>
 
 __FORCETOC__
-
 [[Category:Protocol decoder]]
