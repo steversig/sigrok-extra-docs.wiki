@@ -2,7 +2,7 @@
 
 The main decoder list is at [Sigrok Protocol decoder wiki](https://sigrok.org/wiki/Protocol_decoders )
 
-### The individual ones are
+### The ones that I have written are
 
 [On Off Keying Protocol decoder](https://sigrok.org/wiki/Protocol_decoder:Ook)
 
